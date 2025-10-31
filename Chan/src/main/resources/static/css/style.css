@@ -1,0 +1,22 @@
+/* signUp*/
+
+h2 {
+    text-align: center;
+}
+
+#signUp{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* btn */
+
+.btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}

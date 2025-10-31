@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Month 10 TEST</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<h2>signUP</h2>
+
+		<form th:action="@{/members}" method="post" th:object="${memberDTO}">
+			<!--	err msg		-->
+			<div th:if="${#fields.hasAnyErrors()}">
+				<div th:each="err: ${#fields.allErrors()}" th:text="${err}">
+				</div>
+			</div>
+			<div id="signUp">
+				<p>이메일: <input type="email" th:field="*{email}">
+				<p>비밀번호: <input type="password" th:field="*{pw}">
+				<p>이름: <input type="text" th:field="*{name}">
+			</div>
+
+			<div class="btn">
+						<p><input type="submit" value="로그인"></p>
+						<p><input type="submit" value="취소"></p>
+<!--						<button>로그인</button>-->
+<!--						<button>취소</button>-->
+			</div>
+
+		</form>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+[문제] 제시된 회원 가입 화면에서 제약사항 메시지가 출력되도록 유효성 검사를 구현하세요.
+[세부사항]
+ - 시험 프로젝트는 [Test_10_수강생명]으로 생성하세요. 
+- 프로젝트 소스 파일은 수강생 깃허브 리포지터리를 생성하여 업로드 하세요. 
+(리포지터리 주소 : https://github.com/Chan0705/MonthlyTest_10.git )
+
+① 폼 데이터를 전달하는 DTO(MemberDTO.java)를 작성하세요. (20점)
+▶(답변)
+package com.Test.Chan.DTO;
+
+import jakarta.validation.constraints.NotEmpty;
+import lombok.Data;
+
+@Data
+public class MemberDTO {
+
+    private Long id;
+
+    @NotEmpty(message = "올바른 형식의 이메일을 입력해주세요.")
+    private String email;
+
+    @NotEmpty(message = "이름은 필수 입력 항목입니다.")
+    private String name;
+
+    @NotEmpty(message = "비밀번호를 입력해주세요.")
+    private String pw;
+
+}
+
+② 컨트롤러(MemberController.java)를 작성하세요. (30점)
+▶(답변)
+
+package com.Test.Chan.controller;
+
+
+import com.Test.Chan.DTO.MemberDTO;
+import jakarta.validation.Valid;
+import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@RequestMapping("/members")
+@Controller
+public class MemberController {
+
+    // 로그인
+    @GetMapping("/signup")
+    public String signUp(@ModelAttribute MemberDTO memberDTO){
+        // 파라미터 값에 model 보내기
+        return "members/signup"; //signup.html
+    }
+
+    @PostMapping("/signup")
+    public String logIn(@Valid MemberDTO memberDTO, BindingResult bindingResult){
+
+        if(bindingResult.hasErrors()){
+            return "redirect:/";
+        }
+        return "home";
+    }
+
+}
+
+
+③ 뷰 페이지(signup.html)를 작성하세요. (20점)
+▶(답변)
+
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Month 10 TEST</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<h2>signUP</h2>
+
+		<form th:action="@{/members}" method="post" th:object="${memberDTO}">
+			<!--	err msg		-->
+			<div th:if="${#fields.hasAnyErrors()}">
+				<div th:each="err: ${#fields.allErrors()}" th:text="${err}">
+				</div>
+			</div>
+			<div id="signUp">
+				<p>이메일: <input type="email" th:field="*{email}">
+				<p>비밀번호: <input type="password" th:field="*{pw}">
+				<p>이름: <input type="text" th:field="*{name}">
+			</div>
+
+			<div class="btn">
+						<p><input type="submit" value="로그인"></p>
+						<p><input type="submit" value="취소"></p>
+<!--						<button>로그인</button>-->
+<!--						<button>취소</button>-->
+			</div>
+
+		</form>
+
+</body>
+</html>
+
+
+[JPA - Member Entity 설정]
+① Member 엔티티를 생성하고 톰캣 서버를 실행하니 오류가 발생하고 정상 작동하지 않았다. 제시된 오류 내역을 분석하여 해결 방법을 제시하세요. (20점)
+
+▷Entity :
+@Data
+@Entity
+public class Member {
+
+private Long id;
+private String email;
+private String passwd;
+private String name;
+private Timestamp joinDate;
+
+}
+
+▷ 오류내역 : 
+Entity 'com.test.dto.Member' has no identifier (every '@Entity' class must declare or inherit at least one '@Id' or '@Embeddedld' property)
+
+▶(답변)
+
+ID값 미설정
+private Long id;에 @Id 어노테이션 추가해서 PRIMARY KEY값을 부여한다
+
+② 서버 오류를 해결하여 정상 작동 했으나 자동 순번이 되지 않았다. 자동 순번(auto_increment)을 생성하는 코드를 기술하세요. (10점)
+▶(답변)
+
+자동 순번(auto_increment) = PRIMARY KEY
+@Entity
+@Data
+@Table( name = "members_table")
+public String Member{
+
+ 	@Id
+ 	@GeneratedValue(strategy = GenerationType.IDENTITY) // PRIMARY KEY(자동 순번(auto_increment)) 부여
+ 	private Long id;
+ 
+ 	@Column
+ 	private String email;
+
+ 	@Column
+ 	private String name;
+
+ 	@Column
+ 	private String pw;
+ 
+}
