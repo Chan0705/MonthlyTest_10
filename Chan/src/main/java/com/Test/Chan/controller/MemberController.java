@@ -27,7 +27,7 @@ public class MemberController {
         
         // 에러 있으면 되돌림
         if(bindingResult.hasErrors()){
-            return "redirect:/";
+            return "members/signup"; //signup.html
         }
         return "home";
     }

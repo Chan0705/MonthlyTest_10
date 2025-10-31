@@ -57,7 +57,7 @@ public class MemberController {
     public String logIn(@Valid MemberDTO memberDTO, BindingResult bindingResult){
 
         if(bindingResult.hasErrors()){
-            return "redirect:/";
+            return "members/signup"; //signup.html
         }
         return "home";
     }
@@ -78,7 +78,7 @@ public class MemberController {
 <body>
 	<h2>signUP</h2>
 
-		<form th:action="@{/members}" method="post" th:object="${memberDTO}">
+		<form th:action="@{/members/signup}" method="post" th:object="${memberDTO}">
 			<!--	err msg		-->
 			<div th:if="${#fields.hasAnyErrors()}">
 				<div th:each="err: ${#fields.allErrors()}" th:text="${err}">

@@ -8,7 +8,7 @@
 <body>
 	<h2>signUP</h2>
 
-		<form th:action="@{/members}" method="post" th:object="${memberDTO}">
+		<form th:action="@{members/signup}" method="post" th:object="${memberDTO}">
 			<!--	err msg		-->
 			<div th:if="${#fields.hasAnyErrors()}">
 				<div th:each="err: ${#fields.allErrors()}" th:text="${err}">
